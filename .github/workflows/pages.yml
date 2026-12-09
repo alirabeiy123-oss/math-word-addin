@@ -50,6 +50,9 @@ jobs:
            ('وإدراجها في المستند كمعادلات قابلة للتعديل."/>', 'وإدراجها في المستند كمعادلات قابلة للتعديل. إعداد الأستاذ علي ربيعي."/>'),
           ])
           PY
+      - name: Apply site overrides
+        run: |
+          if [ -d site-overrides ]; then cp -r site-overrides/. _site/; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
